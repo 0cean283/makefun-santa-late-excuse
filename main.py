@@ -1,15 +1,15 @@
 import os
 
-# Santa's late delivery excuse: one line.
-LINE = "Sorry I'm late — the reindeer unionized, and Dasher demanded weekends, dental, and a much bigger sleigh."
-assert "\n" not in LINE and len(LINE) <= 200, len(LINE)
+# Santa explaining a late delivery in one line.
+LINE = "Sorry, the reindeer unionized mid-route and demanded cocoa breaks every rooftop."
+assert len(LINE) <= 200, "line too long"
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+def write_entry():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
 
 if __name__ == "__main__":
-    main()
+    write_entry()
